@@ -1,0 +1,312 @@
+:root {
+  --fxk-bg: #04070c;
+  --fxk-bg-elevated: #090f18;
+  --fxk-surface: #0d1624;
+  --fxk-surface-2: #132033;
+  --fxk-cyan: #00f0ff;
+  --fxk-cyan-soft: rgba(0, 240, 255, 0.14);
+  --fxk-cyan-border: rgba(0, 240, 255, 0.36);
+  --fxk-emerald: #00e676;
+  --fxk-amber: #ffb300;
+  --fxk-crimson: #ff3b5c;
+  --fxk-text: #f0faff;
+  --fxk-muted: #8aa4b8;
+  --fxk-border: #1c2c40;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(0, 240, 255, 0.1), transparent 38%),
+    radial-gradient(circle at 10% 100%, rgba(0, 159, 176, 0.08), transparent 36%),
+    linear-gradient(180deg, #04070c, #080d16, #04070c);
+  color: var(--fxk-text);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.fxk-card {
+  background: linear-gradient(180deg, rgba(13, 22, 36, 0.96), rgba(8, 13, 22, 0.98));
+  border: 1px solid var(--fxk-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.fxk-card-glow {
+  border-color: var(--fxk-cyan-border);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.08);
+}
+
+.fxk-input {
+  width: 100%;
+  min-height: 44px;
+  background: var(--fxk-bg);
+  border: 1px solid var(--fxk-border);
+  color: var(--fxk-text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fxk-input:focus {
+  border-color: var(--fxk-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+}
+
+.fxk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.fxk-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fxk-btn-sm {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.fxk-btn-primary {
+  background: var(--fxk-cyan);
+  color: var(--fxk-bg);
+}
+
+.fxk-btn-primary:hover:not(:disabled) {
+  background: #67f7ff;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+}
+
+.fxk-btn-ghost {
+  background: var(--fxk-surface-2);
+  color: var(--fxk-text);
+  border-color: var(--fxk-border);
+}
+
+.fxk-btn-ghost:hover:not(:disabled) {
+  border-color: var(--fxk-cyan);
+  color: var(--fxk-cyan);
+}
+
+.fxk-btn-amber {
+  background: rgba(255, 179, 0, 0.14);
+  color: var(--fxk-amber);
+  border-color: rgba(255, 179, 0, 0.45);
+}
+
+.fxk-btn-emerald {
+  background: rgba(0, 230, 118, 0.14);
+  color: var(--fxk-emerald);
+  border-color: rgba(0, 230, 118, 0.45);
+}
+
+.fxk-btn-danger {
+  background: rgba(255, 59, 92, 0.14);
+  color: var(--fxk-crimson);
+  border-color: rgba(255, 59, 92, 0.45);
+}
+
+.fxk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge-active,
+.badge-paid {
+  background: rgba(0, 230, 118, 0.14);
+  color: var(--fxk-emerald);
+  border: 1px solid rgba(0, 230, 118, 0.35);
+}
+
+.badge-unused {
+  background: rgba(0, 240, 255, 0.12);
+  color: var(--fxk-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+.badge-expired,
+.badge-pending {
+  background: rgba(255, 179, 0, 0.14);
+  color: var(--fxk-amber);
+  border: 1px solid rgba(255, 179, 0, 0.35);
+}
+
+.badge-blocked,
+.badge-revoked,
+.badge-refunded {
+  background: rgba(255, 59, 92, 0.15);
+  color: var(--fxk-crimson);
+  border: 1px solid rgba(255, 59, 92, 0.4);
+}
+
+.badge-reset {
+  background: rgba(138, 164, 184, 0.15);
+  color: var(--fxk-muted);
+  border: 1px solid var(--fxk-border);
+}
+
+.fxk-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.fxk-sidebar {
+  width: 264px;
+  background: rgba(9, 15, 24, 0.96);
+  border-right: 1px solid var(--fxk-border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fxk-mobile-topbar,
+.fxk-mobile-bottomnav {
+  display: none;
+}
+
+.fxk-main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.fxk-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.fxk-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.fxk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.fxk-table th {
+  text-align: left;
+  padding: 11px 12px;
+  color: var(--fxk-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--fxk-border);
+  white-space: nowrap;
+}
+
+table.fxk-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(28, 44, 64, 0.65);
+  vertical-align: middle;
+}
+
+table.fxk-table tr:hover td {
+  background: rgba(0, 240, 255, 0.03);
+}
+
+.fxk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 12, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.fxk-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+@media (max-width: 900px) {
+  .fxk-shell {
+    flex-direction: column;
+    padding-bottom: 76px;
+  }
+
+  .fxk-sidebar {
+    display: none;
+  }
+
+  .fxk-mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(9, 15, 24, 0.96);
+    border-bottom: 1px solid var(--fxk-border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(10px);
+  }
+
+  .fxk-mobile-bottomnav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(9, 15, 24, 0.98);
+    border-top: 1px solid var(--fxk-border);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    z-index: 45;
+  }
+
+  .fxk-main {
+    padding: 14px;
+    width: 100%;
+  }
+}
